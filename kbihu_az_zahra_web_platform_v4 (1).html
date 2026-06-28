@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KBIHU AZ-ZAHRA - Jamaah Learning Center & Digital Manasik Platform.">
+    <title>KBIHU AZ-ZAHRA | Jamaah Learning Center</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        az: {
+                            purple: '#7d4e7e',      
+                            dark: '#1a1230',        
+                            gold: '#d4a559',        
+                            goldHover: '#b08838',
+                            beige: '#f7f1e6',       
+                            white: '#ffffff',
+                            light: '#fdfaf3'        
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Fraunces', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(26,18,48,0.1)',
+                        'gold': '0 4px 20px -2px rgba(212,165,89,0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Modern type defaults */
+        body { font-feature-settings: "ss01","cv11"; letter-spacing: -0.005em; }
+        .font-serif { font-variation-settings: "opsz" 48; letter-spacing: -0.02em; }
+
+        /* Hero Ken Burns */
+        .hero-kenburns { animation: heroZoom 20s ease-out forwards; transform-origin: 60% 55%; }
+        @keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f7f1e6; }
+        ::-webkit-scrollbar-thumb { background: #d4a559; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b08838; }
+        
+        /* Timeline Line */
+        .timeline-container::before {
+            content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
+            width: 2px; background: rgba(212,165,89, 0.3); transform: translateX(-50%);
+        }
+        @media (max-width: 768px) {
+            .timeline-container::before { left: 24px; }
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #d4a559, #f0d3a3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Flipbook E-Book Styles --- */
+        .arabic-text { font-family: 'Amiri', serif; font-size: 1.8rem; line-height: 2.8rem; text-align: right; direction: rtl; color: #581c87; }
+        .book-container { perspective: 2000px; transform-style: preserve-3d; }
+        .page { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #ffffff; visibility: hidden; opacity: 0; transition: visibility 0s linear 0.6s, opacity 0.6s ease-in-out, transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1); transform-origin: left center; overflow-y: auto; border-left: 8px solid #a855f7; box-shadow: inset 5px 0 10px rgba(0,0,0,0.03), 5px 5px 15px rgba(0,0,0,0.08); }
+        .page::-webkit-scrollbar { width: 6px; }
+        .page::-webkit-scrollbar-track { background: #fdfcff; border-radius: 4px; }
+        .page::-webkit-scrollbar-thumb { background: #d4a559; border-radius: 4px; }
+        .page.active { visibility: visible; opacity: 1; transform: rotateY(0deg); transition-delay: 0s; z-index: 10; }
+        .page.flipped-left { visibility: hidden; opacity: 0; transform: rotateY(-90deg); z-index: 5; }
+        .page.flipped-right { visibility: hidden; opacity: 0; transform: rotateY(90deg); z-index: 5; }
+        .cover-page { border-left: 12px solid #7e22ce; background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%); }
+        .islamic-pattern { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="%23d4af37" opacity="0.3"><path d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40 Z"/></svg>'); background-size: 60px 60px; }
+        .doa-card { background: #ffffff; border: 1px solid #f3e8ff; border-top: 4px solid #d4a559; border-radius: 0.75rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); margin-bottom: 1.5rem; overflow: hidden; }
+        .doa-header { background-color: #faf5ff; padding: 0.75rem 1.25rem; border-bottom: 1px solid #f3e8ff; font-weight: 600; color: #6b21a8; display: flex; align-items: center; }
+        .doa-body { padding: 1.25rem; }
+        .doa-latin { font-style: italic; color: #6b7280; margin-top: 1rem; margin-bottom: 0.5rem; font-size: 0.95rem; line-height: 1.5; text-align: left; }
+        .doa-arti { color: #374151; font-size: 0.9rem; line-height: 1.5; border-left: 3px solid #d4a559; padding-left: 0.75rem; margin-top: 1rem; }
+        .accent-gold { color: #d4a559; }
+        .bg-accent-gold { background-color: #d4a559; }
+    </style>
+</head>
+
+<body class="font-sans bg-az-beige text-gray-800 antialiased overflow-x-hidden" x-data="{ 
+    mobileMenu: false, 
+    isScrolled: false,
+    showFlipbook: false,
+    bookPage: 0,
+    totalPages: 10,
+    turnPage(dir) {
+        if(dir === 'next' && this.bookPage < this.totalPages - 1) { this.bookPage++; }
+        else if(dir === 'prev' && this.bookPage > 0) { this.bookPage--; }
+        setTimeout(() => {
+            const activePage = document.getElementById('page-' + this.bookPage);
+            if(activePage) activePage.scrollTop = 0;
+        }, 600);
+    }
+}" @scroll.window="isScrolled = (window.pageYOffset > 50)" :class="{'overflow-hidden': showFlipbook}">
+
+    <!-- Navigation -->
+    <nav :class="{'bg-white/95 backdrop-blur-md shadow-md py-3': isScrolled, 'bg-transparent py-5': !isScrolled}" class="fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <!-- Logo & Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm overflow-hidden border-2 border-az-gold/30">
+                        <img src="WhatsApp Image 2026-06-20 at 22.17.05.jpeg" alt="Logo KBIHU" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h1 :class="{'text-az-dark': isScrolled, 'text-white drop-shadow-md': !isScrolled}" class="font-serif font-bold text-xl md:text-2xl leading-none transition-colors duration-300">AZ-ZAHRA</h1>
+                        <p :class="{'text-az-gold': isScrolled, 'text-az-gold drop-shadow-md': !isScrolled}" class="text-[9px] md:text-[10px] font-semibold tracking-widest uppercase mt-0.5">KBIHU Digital Platform</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden xl:flex space-x-6 items-center">
+                    <a href="#profil" :class="{'text-gray-700 hover:text-az-gold': isScrolled, 'text-white/90 drop-shadow-md hover:text-az-gold': !isScrolled}" class="font-medium text-sm transition-colors">Profil</a>
+                    <a href="#jadwal" :class="{'text-gray-700 hover:text-az-gold': isScrolled, 'text-white/90 drop-shadow-md hover:text-az-gold': !isScrolled}" class="font-medium text-sm transition-colors">Jadwal</a>
+                    <a href="#organigram" :class="{'text-gray-700 hover:text-az-gold': isScrolled, 'text-white/90 drop-shadow-md hover:text-az-gold': !isScrolled}" class="font-medium text-sm transition-colors">Organigram</a>
+                    <a href="#buku" :class="{'text-gray-700 hover:text-az-gold': isScrolled, 'text-white/90 drop-shadow-md hover:text-az-gold': !isScrolled}" class="font-medium text-sm transition-colors">Buku Digital</a>
+                </div>
+
+                <!-- CTA -->
+                <div class="hidden md:flex">
+                    <a href="https://wa.me/628953886810013" class="bg-az-gold hover:bg-az-goldHover text-white px-6 py-2.5 rounded-full font-semibold transition-all shadow-gold flex items-center gap-2 text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Hubungi Kami
+                    </a>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <div class="xl:hidden flex items-center">
+                    <button @click="mobileMenu = !mobileMenu" :class="{'text-az-dark': isScrolled, 'text-white drop-shadow-md': !isScrolled}" class="text-2xl focus:outline-none">
+                        <i class="fa-solid fa-bars" x-show="!mobileMenu"></i>
+                        <i class="fa-solid fa-times" x-show="mobileMenu" x-cloak></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div x-show="mobileMenu" x-transition.opacity class="xl:hidden bg-white absolute w-full shadow-2xl border-t border-gray-100" x-cloak>
+            <div class="px-6 py-4 flex flex-col space-y-3">
+                <a href="#profil" @click="mobileMenu = false" class="text-az-dark font-medium pb-2 border-b border-gray-50">Profil</a>
+                <a href="#jadwal" @click="mobileMenu = false" class="text-az-dark font-medium pb-2 border-b border-gray-50">Jadwal Manasik</a>
+                <a href="#organigram" @click="mobileMenu = false" class="text-az-dark font-medium pb-2 border-b border-gray-50">Organigram</a>
+                <a href="#buku" @click="mobileMenu = false" class="text-az-dark font-medium pb-2 border-b border-gray-50">Buku Digital</a>
+                <a href="#survei" @click="mobileMenu = false" class="text-az-dark font-medium pb-2 border-b border-gray-50">Survei Kepuasan</a>
+                <a href="https://wa.me/628953886810013" @click="mobileMenu = false" class="bg-az-gold text-white text-center rounded-lg py-2 font-semibold mt-2">Daftar Konsultasi</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[100vh] flex items-center overflow-hidden">
+        <!-- Background: Masjidil Haram at sunset -->
+        <div class="absolute inset-0 z-0 bg-az-dark">
+            <img src="https://id-preview--ac8e378a-635f-404c-8193-98e0c02ff26d.lovable.app/__l5e/assets-v1/bb7e7ca9-617a-48ec-b66b-c9aeeceb3cc6/kaaba-sunset.jpeg"
+                 alt="Masjidil Haram saat senja"
+                 class="w-full h-full object-cover hero-kenburns"
+                 fetchpriority="high">
+            <!-- Cinematic overlays sampled from the photo -->
+            <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(20,14,40,0.88) 0%, rgba(20,14,40,0.55) 45%, rgba(20,14,40,0.15) 100%);"></div>
+            <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(20,14,40,0.85) 0%, rgba(20,14,40,0.1) 40%, rgba(217,138,154,0.05) 100%);"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-28">
+            <div class="max-w-3xl">
+                <span class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full border border-az-gold/40 text-az-gold text-[11px] font-semibold tracking-[0.2em] mb-7 uppercase backdrop-blur-md bg-white/[0.04]" data-aos="fade-up">
+                    <span class="w-1.5 h-1.5 rounded-full bg-az-gold"></span>
+                    Jamaah Learning Center
+                </span>
+
+                <h1 class="font-serif text-[2.5rem] md:text-6xl lg:text-7xl font-medium text-white leading-[1.02] tracking-[-0.03em] mb-7" data-aos="fade-up" data-aos-delay="100">
+                    Sempurnakan Niat,<br>
+                    <span class="italic font-normal" style="font-variation-settings: 'opsz' 144; background: linear-gradient(110deg, #f0d3a3 0%, #d4a559 55%, #d98a9a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Langkah Pasti</span><br>
+                    Menuju Baitullah
+                </h1>
+
+                <p class="text-base md:text-lg text-white/75 mb-10 leading-relaxed font-light max-w-2xl" data-aos="fade-up" data-aos-delay="200">
+                    Program bimbingan manasik komprehensif yang memadukan pemahaman fikih mendalam dan kesiapan fisik mengantar Anda menjadi tamu Allah yang sesungguhnya.
+                </p>
+
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3" data-aos="fade-up" data-aos-delay="300">
+                    <a href="https://wa.me/628953886810013" class="bg-az-gold hover:bg-az-goldHover text-az-dark px-7 py-3.5 rounded-full font-semibold transition-all shadow-gold flex items-center justify-center gap-2 text-sm tracking-wide">
+                        <i class="fa-solid fa-headset"></i> Daftar Konsultasi
+                    </a>
+                    <a href="#jadwal" class="border border-white/25 hover:border-az-gold/70 hover:text-az-gold text-white px-7 py-3.5 rounded-full font-semibold transition-all flex items-center justify-center gap-2 text-sm tracking-wide backdrop-blur-sm">
+                        <i class="fa-regular fa-calendar-alt"></i> Lihat Jadwal Manasik
+                    </a>
+                    <a href="#buku" class="text-white/80 hover:text-white px-5 py-3.5 font-semibold transition-all flex items-center justify-center gap-2 text-sm tracking-wide">
+                        <i class="fa-solid fa-book-open-reader"></i> Buku Digital <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Trust line -->
+                <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-white/60 text-xs tracking-wider" data-aos="fade-up" data-aos-delay="400">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-az-gold"></i> Izin Resmi Kemenag</span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-users text-az-gold"></i> 10.000+ Jamaah</span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-award text-az-gold"></i> 10+ Tahun Pengalaman</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll cue -->
+        <div class="absolute bottom-8 right-8 z-10 hidden md:flex flex-col items-center gap-2 text-white/50 text-[10px] tracking-[0.3em] uppercase">
+            <span>Scroll</span>
+            <span class="w-px h-12 bg-gradient-to-b from-az-gold/60 to-transparent"></span>
+        </div>
+    </section>
+
+    <!-- Profile & Stats Section -->
+    <section id="profil" class="py-20 bg-az-beige relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Text Content -->
+                <div data-aos="fade-right">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="h-1 w-10 bg-az-gold rounded"></div>
+                        <h3 class="text-az-purple font-bold tracking-widest uppercase text-sm">Profil Perusahaan</h3>
+                    </div>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-az-dark mb-6 leading-tight">Pengalaman Lebih Dari 10 Tahun Mengabdi</h2>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        KBIHU AZ-ZAHRA merupakan penyelenggara kegiatan bimbingan manasik ibadah haji dan umrah yang telah berpengalaman lebih dari 10 tahun dengan lebih dari 10.000 jamaah diberangkatkan. Kami menjunjung tinggi integritas untuk membimbing calon tamu Allah dengan ilmu dan pelayanan paripurna.
+                    </p>
+                    
+                    <!-- Legal Info -->
+                    <div class="inline-flex items-center gap-3 px-4 py-2 bg-green-50 border border-green-200 rounded-full mb-8">
+                        <i class="fa-solid fa-shield-check text-green-600"></i>
+                        <span class="text-xs font-semibold text-green-800">Izin Resmi Kementerian Agama & Kementerian Haji</span>
+                    </div>
+
+                    <!-- Visi Misi -->
+                    <div class="space-y-4">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-az-gold">
+                            <h4 class="font-bold text-az-dark mb-2 flex items-center gap-2"><i class="fa-solid fa-eye text-az-gold"></i> Visi</h4>
+                            <p class="text-sm text-gray-600">Menjadi mitra terpercaya dalam penyusunan kebijakan dan solusi operasional yang berkelanjutan serta memberikan layanan prima dan terbaik bagi jemaah.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-az-purple">
+                            <h4 class="font-bold text-az-dark mb-2 flex items-center gap-2"><i class="fa-solid fa-bullseye text-az-purple"></i> Misi</h4>
+                            <ul class="text-sm text-gray-600 space-y-2">
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Melayani jemaah haji dan umrah dengan jujur, amanah, ramah dan sepenuh hati.</li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Menyediakan pembimbing profesional dan bersertifikasi nasional.</li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Memberikan kepuasan kepada jemaah dalam penyelenggaraan ibadah haji dan umrah.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 gap-4 sm:gap-6" data-aos="fade-left">
+                    <!-- Stat 1 -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-soft border border-gray-100 text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-az-light rounded-full flex items-center justify-center mx-auto mb-4 text-az-purple text-2xl">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h4 class="text-3xl md:text-4xl font-bold text-az-dark mb-1">10.000+</h4>
+                        <p class="text-gray-500 font-medium text-xs md:text-sm">Jamaah Diberangkatkan</p>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-soft border border-gray-100 text-center transform hover:-translate-y-2 transition-transform duration-300 md:mt-8">
+                        <div class="w-14 h-14 bg-az-light rounded-full flex items-center justify-center mx-auto mb-4 text-az-gold text-2xl">
+                            <i class="fa-solid fa-plane-departure"></i>
+                        </div>
+                        <h4 class="text-3xl md:text-4xl font-bold text-az-dark mb-1">100+</h4>
+                        <p class="text-gray-500 font-medium text-xs md:text-sm">Kelompok Keberangkatan</p>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-soft border border-gray-100 text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-az-light rounded-full flex items-center justify-center mx-auto mb-4 text-green-500 text-2xl">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h4 class="text-3xl md:text-4xl font-bold text-az-dark mb-1">98%</h4>
+                        <p class="text-gray-500 font-medium text-xs md:text-sm">Tingkat Kepuasan Jamaah</p>
+                    </div>
+                    <!-- Stat 4 -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-soft border border-gray-100 text-center transform hover:-translate-y-2 transition-transform duration-300 md:mt-8">
+                        <div class="w-14 h-14 bg-az-light rounded-full flex items-center justify-center mx-auto mb-4 text-blue-500 text-2xl">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h4 class="text-3xl md:text-4xl font-bold text-az-dark mb-1">10 Thn</h4>
+                        <p class="text-gray-500 font-medium text-xs md:text-sm">Pengalaman Pelayanan</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Jadwal & Materi Section -->
+    <section id="jadwal" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <div class="flex justify-center items-center gap-3 mb-4">
+                    <div class="h-1 w-8 bg-az-gold rounded"></div>
+                    <h3 class="text-az-purple font-bold tracking-widest uppercase text-sm">Pusat Pembelajaran</h3>
+                    <div class="h-1 w-8 bg-az-gold rounded"></div>
+                </div>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-az-dark mb-4">Jadwal & Materi Manasik</h2>
+                <p class="text-gray-600">Panduan jadwal belajar komprehensif bagi para calon tamu Allah untuk persiapan teori dan simulasi fisik.</p>
+            </div>
+
+            <!-- Modern Timeline -->
+            <div class="relative timeline-container py-4">
+                <script>
+                    const schedules = [
+                        { d: "Sabtu, 11 Juli 2026", t: "Pembukaan Manasik, Perkenalan, Absensi, Pembagian Modul" },
+                        { d: "Sabtu, 18 Juli 2026", t: "Dasar Hukum dan Syarat Sah Haji" },
+                        { d: "Minggu, 19 Juli 2026", t: "Praktek Niat dan Pakaian Ihram" },
+                        { d: "Sabtu, 25 Juli 2026", t: "Simulasi Gerakan Thawaf" },
+                        { d: "Minggu, 26 Juli 2026", t: "Simulasi Sa'i Shafa dan Marwah" },
+                        { d: "Sabtu, 1 Agustus 2026", t: "Doa-doa di Arafah dan Amalan Malam" },
+                        { d: "Minggu, 2 Agustus 2026", t: "Teknik Melempar Jumroh dan Jadwal Beserta Waktu" },
+                        { d: "Sabtu, 8 Agustus 2026", t: "Ketentuan Fidyah dan Dam" },
+                        { d: "Minggu, 9 Agustus 2026", t: "Adab Ziarah dan Doa-doa" },
+                        { d: "Sabtu, 15 Agustus 2026", t: "Vaksinasi, Obat-obatan, Penyakit Umum" },
+                        { d: "Minggu, 16 Agustus 2026", t: "Dokumen, Koper, Barang Bawaan" },
+                        { d: "Sabtu, 22 Agustus 2026", t: "Hafalan Doa Thawaf, Sai, dan Wukuf" },
+                        { d: "Minggu, 23 Agustus 2026", t: "Simulasi Ihram, Thawaf, dan Sai" },
+                        { d: "Sabtu, 29 Agustus 2026", t: "Simulasi Wukuf, Lempar Jumrah, Tahalul" },
+                        { d: "Minggu, 30 Agustus 2026", t: "Evaluasi Pemahaman Jamaah" },
+                        { d: "Sabtu, 5 September 2026", t: "Evaluasi Pemahaman Jamaah" },
+                        { d: "Minggu, 6 September 2026", t: "Pemberian Sertifikat Bimbingan" }
+                    ];
+
+                    let html = '<div class="space-y-6">';
+                    schedules.forEach((item, index) => {
+                        const isEven = index % 2 === 0;
+                        const rowClass = isEven ? 'md:flex-row-reverse' : '';
+                        const textClass = isEven ? 'md:text-right' : 'md:text-left';
+                        const padClass = isEven ? 'md:pr-12' : 'md:pl-12';
+                        
+                        // Alternate icon colors based on day
+                        const isSunday = item.d.includes("Minggu");
+                        const dotColor = isSunday ? 'bg-az-purple' : 'bg-az-gold';
+
+                        html += `
+                            <div class="relative flex flex-col md:flex-row items-center ${rowClass} group cursor-default" data-aos="fade-up" data-aos-offset="50">
+                                <!-- Center Dot -->
+                                <div class="absolute left-6 md:left-1/2 w-4 h-4 rounded-full ${dotColor} border-4 border-white shadow-md transform -translate-x-1/2 z-10 transition-transform group-hover:scale-125"></div>
+                                
+                                <!-- Content Card -->
+                                <div class="w-full md:w-1/2 ${padClass} pl-16 md:pl-0">
+                                    <div class="bg-az-light p-5 rounded-2xl shadow-sm border border-gray-100 group-hover:border-az-gold/50 group-hover:shadow-md transition-all">
+                                        <div class="text-sm font-bold text-gray-500 mb-2 ${textClass}">
+                                            <i class="fa-regular fa-calendar-check mr-1 text-az-gold"></i> ${item.d}
+                                        </div>
+                                        <h4 class="text-base font-semibold text-az-dark ${textClass}">${item.t}</h4>
+                                    </div>
+                                </div>
+                                <div class="w-full md:w-1/2 hidden md:block"></div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    document.write(html);
+                </script>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Video Promosi Section -->
+    <section id="video-promosi" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-az-dark mb-4">Video Promosi KBIHU AZ-ZAHRA</h2>
+                <p class="text-gray-600">Kenali lebih dekat layanan bimbingan manasik haji dan umrah kami melalui video animasi singkat.</p>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden shadow-soft border border-gray-100 aspect-video bg-black" data-aos="fade-up">
+                <video
+                    class="w-full h-full object-cover"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    src="https://id-preview--24177710-94c8-40af-a5dd-f043f81fc398.lovable.app/__l5e/assets-v1/32dd9e0a-207d-440f-97c2-4c34ad1fabbc/promo-az-zahra.mp4"
+                >
+                    Maaf, browser Anda tidak mendukung pemutar video.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organigram Section -->
+    <section id="organigram" class="py-24 bg-az-beige">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-az-dark mb-4">Struktur Organisasi</h2>
+                <p class="text-gray-600">Susunan pengurus profesional KBIHU AZ-ZAHRA yang berdedikasi melayani perjalanan ibadah Anda.</p>
+            </div>
+
+            <div class="max-w-5xl mx-auto relative" data-aos="zoom-in">
+                <!-- Level 1: Pembina -->
+                <div class="flex justify-center mb-8 relative z-10">
+                    <div class="bg-white border-t-4 border-az-gold shadow-md rounded-xl w-64 text-center p-4">
+                        <div class="text-xs font-bold text-az-gold uppercase tracking-wider mb-1">Pembina</div>
+                        <h4 class="font-bold text-az-dark">Bambang Bayu Andikari</h4>
+                    </div>
+                </div>
+
+                <!-- Connector vertical -->
+                <div class="w-px h-8 bg-gray-300 mx-auto -mt-8 mb-0 relative z-0"></div>
+
+                <!-- Level 2: Ketua -->
+                <div class="flex justify-center mb-8 relative z-10">
+                    <div class="bg-az-dark border-b-4 border-az-gold shadow-md rounded-xl w-64 text-center p-4 text-white">
+                        <div class="text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1">Ketua</div>
+                        <h4 class="font-bold text-white">Lucky Septyanto</h4>
+                    </div>
+                </div>
+
+                <!-- Horizontal Connector Line for Level 3 -->
+                <div class="hidden lg:block w-[75%] h-px bg-gray-300 mx-auto relative z-0">
+                    <!-- Vertical drops -->
+                    <div class="absolute left-0 top-0 w-px h-8 bg-gray-300"></div>
+                    <div class="absolute left-1/3 top-0 w-px h-8 bg-gray-300"></div>
+                    <div class="absolute left-2/3 top-0 w-px h-8 bg-gray-300"></div>
+                    <div class="absolute right-0 top-0 w-px h-8 bg-gray-300"></div>
+                </div>
+
+                <!-- Level 3: Inti -->
+                <div class="flex flex-col lg:flex-row justify-between gap-4 lg:gap-0 lg:pt-8 relative z-10">
+                    <div class="bg-white border border-gray-200 shadow-sm rounded-xl w-full lg:w-48 text-center p-4 mx-auto lg:mx-0">
+                        <div class="text-[10px] font-bold text-az-purple uppercase tracking-wider mb-1">Wakil Ketua</div>
+                        <h4 class="text-sm font-bold text-az-dark">M. Fikri Abdul Aziz</h4>
+                    </div>
+                    <div class="bg-white border border-gray-200 shadow-sm rounded-xl w-full lg:w-48 text-center p-4 mx-auto lg:mx-0">
+                        <div class="text-[10px] font-bold text-az-purple uppercase tracking-wider mb-1">Sekretaris</div>
+                        <h4 class="text-sm font-bold text-az-dark">Sinta Inayatulloh</h4>
+                    </div>
+                    <div class="bg-white border border-gray-200 shadow-sm rounded-xl w-full lg:w-48 text-center p-4 mx-auto lg:mx-0">
+                        <div class="text-[10px] font-bold text-az-purple uppercase tracking-wider mb-1">Bendahara</div>
+                        <h4 class="text-sm font-bold text-az-dark">Olifah</h4>
+                    </div>
+                    <div class="bg-white border border-gray-200 shadow-sm rounded-xl w-full lg:w-48 text-center p-4 mx-auto lg:mx-0">
+                        <div class="text-[10px] font-bold text-az-purple uppercase tracking-wider mb-1">Pembimbing</div>
+                        <h4 class="text-sm font-bold text-az-dark">Zulfa Nissa Az-Zahra</h4>
+                    </div>
+                </div>
+
+                <div class="mt-16 text-center mb-6 relative z-10">
+                    <span class="inline-block px-4 py-1 bg-gray-200 text-gray-600 rounded-full text-xs font-semibold uppercase tracking-widest">Divisi Manajemen</span>
+                </div>
+
+                <!-- Level 4: Divisi -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
+                    <div class="bg-white border border-gray-100 shadow-sm rounded-xl p-3 text-center">
+                        <div class="text-[10px] font-semibold text-gray-500 mb-1">Divisi Humas</div>
+                        <h4 class="text-xs font-bold text-az-dark">M. Fikri Abdul Aziz</h4>
+                    </div>
+                    <div class="bg-white border border-gray-100 shadow-sm rounded-xl p-3 text-center">
+                        <div class="text-[10px] font-semibold text-gray-500 mb-1">Divisi Administrasi</div>
+                        <h4 class="text-xs font-bold text-az-dark">Sinta Inayatulloh</h4>
+                    </div>
+                    <div class="bg-white border border-gray-100 shadow-sm rounded-xl p-3 text-center">
+                        <div class="text-[10px] font-semibold text-gray-500 mb-1">Divisi Dokumentasi</div>
+                        <h4 class="text-xs font-bold text-az-dark">Olifah</h4>
+                    </div>
+                    <div class="bg-white border border-gray-100 shadow-sm rounded-xl p-3 text-center">
+                        <div class="text-[10px] font-semibold text-gray-500 mb-1">Divisi Konsumsi</div>
+                        <h4 class="text-xs font-bold text-az-dark">Zulfa Nissa Az-Zahra</h4>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Brosur Resmi 2026 Section -->
+    <section class="py-24 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12 lg:gap-20">
+                
+                <!-- Gambar Brosur -->
+                <div class="w-full md:w-1/2 flex justify-center md:justify-end" data-aos="fade-right">
+                    <img src="Brosur-KBIHU-AZ-ZAHRA.png" alt="Brosur KBIHU AZ-ZAHRA" class="w-full max-w-md rounded-2xl shadow-2xl transform hover:scale-[1.02] transition-transform duration-500 border border-gray-100">
+                </div>
+
+                <!-- Konten Brosur -->
+                <div class="w-full md:w-1/2 text-center md:text-left" data-aos="fade-left">
+                    <div class="inline-block bg-az-gold/10 text-az-gold font-semibold px-4 py-1.5 rounded-full text-xs mb-4 uppercase tracking-wider">Informasi Pendaftaran</div>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-az-dark mb-4">Brosur Resmi 2026</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed max-w-lg mx-auto md:mx-0">Dapatkan informasi lengkap mengenai fasilitas, jadwal, rincian biaya, serta persyaratan pendaftaran bimbingan manasik haji dan umrah KBIHU AZ-ZAHRA. Unduh brosur kami untuk Anda pelajari lebih lanjut.</p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
+                        <a href="Brosur-KBIHU-AZ-ZAHRA.png" download class="bg-az-gold hover:bg-az-goldHover text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-gold flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-download"></i> Unduh Brosur
+                        </a>
+                        <a href="https://wa.me/628953886810013" class="bg-az-light border border-gray-200 hover:bg-gray-50 text-az-dark px-8 py-3.5 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-green-500 text-lg"></i> Tanya Admin
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Infografis Section -->
+    <section class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h3 class="font-serif text-2xl font-bold text-az-dark flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-photo-film text-az-gold"></i> Infografis & Reels Edukatif
+                </h3>
+                <p class="text-gray-600 mt-3 text-sm md:text-base">Pelajari tata cara manasik melalui video singkat yang mudah dipahami.</p>
+            </div>
+
+            <!-- Foto Infografis Larangan Ibadah Haji -->
+            <div class="flex justify-center mb-16 px-4 sm:px-0" data-aos="fade-up" data-aos-delay="50">
+                <img src="WhatsApp Image 2026-06-26 at 15.27.31.jpeg" alt="Infografis Larangan Selama Ibadah Haji" class="w-full max-w-2xl h-auto rounded-2xl shadow-xl border border-gray-200 hover:shadow-2xl transition-shadow duration-300">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 lg:gap-8" data-aos="fade-up" data-aos-delay="100">
+                
+                <!-- Reel 1: Tata Cara Ihram (Diperbarui dengan Embed Iframe Google Drive) -->
+                <!-- Reel 1: Tata Cara Ihram -->
+                <div class="group relative rounded-2xl overflow-hidden aspect-[9/16] bg-black shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100">
+                    <!-- Google Drive Embedded Video -->
+                    <iframe
+                        src="https://drive.google.com/file/d/1xTmWIKT2am8MTFjWEQ4_A2CYtQnWtCqQ/preview"
+                        class="absolute inset-0 w-full h-full"
+                        allow="autoplay; encrypted-media"
+                        allowfullscreen
+                        loading="lazy"
+                        title="Tata Cara Ihram"
+                    ></iframe>
+
+                    <!-- Static Caption Overlay (does not block playback controls) -->
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none">
+                        <div class="inline-block bg-az-gold text-white text-[10px] font-bold px-2.5 py-1 rounded mb-2.5 uppercase tracking-wider">Seri Edukasi</div>
+                        <h4 class="text-white font-bold text-xl leading-tight mb-1.5">Tata Cara Ihram</h4>
+                        <p class="text-gray-300 text-xs leading-relaxed line-clamp-2">Panduan praktis memakai kain ihram dan melafalkan niat dari Miqat.</p>
+                    </div>
+                </div>
+
+                <!-- Reel 2: Praktik Tawaf -->
+                <!-- Reel 2: Praktik Tawaf -->
+                <div class="group relative rounded-2xl overflow-hidden aspect-[9/16] bg-black shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100">
+                    <!-- Google Drive Embedded Video -->
+                    <iframe
+                        src="https://drive.google.com/file/d/1Ih_ZzGjh4ku51FwVRNbj9CSYfr8c1CtD/preview"
+                        class="absolute inset-0 w-full h-full"
+                        allow="autoplay; encrypted-media"
+                        allowfullscreen
+                        loading="lazy"
+                        title="Praktik Tawaf"
+                    ></iframe>
+
+                    <!-- Static Caption Overlay (does not block playback controls) -->
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none">
+                        <div class="inline-block bg-az-purple text-white text-[10px] font-bold px-2.5 py-1 rounded mb-2.5 uppercase tracking-wider">Simulasi</div>
+                        <h4 class="text-white font-bold text-xl leading-tight mb-1.5">Praktik Tawaf</h4>
+                        <p class="text-gray-300 text-xs leading-relaxed line-clamp-2">Simulasi 7 putaran Tawaf mengelilingi Ka'bah beserta panduan doanya.</p>
+                    </div>
+                </div>
+
+                <!-- Reel 3: Praktik Sa'i -->
+                <!-- Reel 3: Praktik Sa'i -->
+                <div class="group relative rounded-2xl overflow-hidden aspect-[9/16] bg-black shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100">
+                    <!-- Google Drive Embedded Video -->
+                    <iframe
+                        src="https://drive.google.com/file/d/1KoKe3CGHAffZV8lNVke_koU7ZgoI119n/preview"
+                        class="absolute inset-0 w-full h-full"
+                        allow="autoplay; encrypted-media"
+                        allowfullscreen
+                        loading="lazy"
+                        title="Praktik Sa'i"
+                    ></iframe>
+
+                    <!-- Static Caption Overlay (does not block playback controls) -->
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none">
+                        <div class="inline-block bg-az-gold text-white text-[10px] font-bold px-2.5 py-1 rounded mb-2.5 uppercase tracking-wider">Simulasi</div>
+                        <h4 class="text-white font-bold text-xl leading-tight mb-1.5">Praktik Sa'i</h4>
+                        <p class="text-gray-300 text-xs leading-relaxed line-clamp-2">Panduan berjalan dan lari kecil antara bukit Shafa dan Marwah.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Digitalisasi Buku Section -->
+    <section id="buku" class="py-24 bg-az-dark relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#d4a559 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-2xl flex flex-col lg:flex-row items-center gap-12 overflow-hidden border border-gray-100">
+                
+                <!-- Poster Visual (Left) -->
+                <div class="w-full lg:w-2/5 flex justify-center" data-aos="fade-right">
+                    <div class="relative w-64 md:w-80 perspective-1000">
+                        <!-- Book Cover Mockup -->
+                        <div class="bg-gradient-to-br from-az-dark to-az-purple rounded-r-2xl rounded-l-md shadow-2xl aspect-[3/4] flex flex-col justify-center items-center p-6 text-center border-l-8 border-az-gold relative transform transition-transform hover:rotate-y-12">
+                            <!-- Golden details -->
+                            <div class="absolute top-4 right-4 w-12 h-12 border-t-2 border-r-2 border-az-gold/40 rounded-tr-lg"></div>
+                            <div class="absolute bottom-4 left-4 w-12 h-12 border-b-2 border-l-2 border-az-gold/40 rounded-bl-lg"></div>
+                            
+                            <i class="fa-solid fa-kaaba text-5xl text-az-gold mb-6 drop-shadow-md"></i>
+                            <h3 class="font-serif text-2xl font-bold text-white leading-snug mb-2">Panduan Praktis<br>Manasik</h3>
+                            <p class="text-az-gold text-sm font-semibold tracking-widest uppercase">Haji & Umrah 2026</p>
+                            
+                            <!-- Digital badge -->
+                            <div class="absolute -bottom-4 bg-az-gold text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-lg">
+                                E-Book Interaktif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features & CTA (Right) -->
+                <div class="w-full lg:w-3/5" data-aos="fade-left">
+                    <div class="inline-block bg-az-purple/10 text-az-purple font-semibold px-4 py-1.5 rounded-full text-xs mb-4 uppercase tracking-wider">Layanan Unggulan</div>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-az-dark mb-4">Digitalisasi Buku Bimbingan Manasik</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">Tinggalkan buku fisik yang tebal. Nikmati kemudahan belajar dengan modul E-Book interaktif eksklusif untuk jamaah KBIHU AZ-ZAHRA. Baca langsung dari browser smartphone Anda tanpa perlu mengunduh aplikasi.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6 mb-10">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-az-beige flex items-center justify-center text-az-gold"><i class="fa-solid fa-book-open"></i></div>
+                            <span class="text-sm font-medium text-gray-700">Flipbook Interaktif</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-az-beige flex items-center justify-center text-az-gold"><i class="fa-solid fa-magnifying-glass"></i></div>
+                            <span class="text-sm font-medium text-gray-700">Pencarian Materi Cepat</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-az-beige flex items-center justify-center text-az-gold"><i class="fa-solid fa-bookmark"></i></div>
+                            <span class="text-sm font-medium text-gray-700">Bookmark Halaman</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-az-beige flex items-center justify-center text-az-gold"><i class="fa-solid fa-list-ul"></i></div>
+                            <span class="text-sm font-medium text-gray-700">Navigasi Bab Otomatis</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-az-beige flex items-center justify-center text-az-gold"><i class="fa-solid fa-moon"></i></div>
+                            <span class="text-sm font-medium text-gray-700">Mode Siang & Malam</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-az-beige flex items-center justify-center text-az-gold"><i class="fa-solid fa-chart-line"></i></div>
+                            <span class="text-sm font-medium text-gray-700">Tracker Progress Membaca</span>
+                        </div>
+                    </div>
+
+                    <button @click.prevent="showFlipbook = true; bookPage = 0;" class="inline-flex bg-az-dark hover:bg-az-purple text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg items-center gap-3 text-sm sm:text-base w-full sm:w-auto justify-center focus:outline-none">
+                        <i class="fa-solid fa-tablet-screen-button text-xl"></i> Mulai Membaca Buku Digital
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="font-serif text-3xl font-bold text-az-dark mb-4">Ulasan Jamaah</h2>
+                <p class="text-gray-600">Pengalaman nyata dari mereka yang telah mempercayakan perjalanannya kepada kami.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="100">
+                <!-- Review 1 -->
+                <div class="bg-az-light p-6 rounded-2xl border border-gray-100">
+                    <div class="flex text-az-gold mb-3 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic mb-4">"Bimbingannya sangat jelas dan runtut. Pembimbing sangat sabar menjawab pertanyaan jamaah lansia seperti saya. Alhamdulillah ibadah jadi terasa ringan."</p>
+                    <div class="font-bold text-az-dark text-sm">- H. Syam, Keberangkatan 2024</div>
+                </div>
+                <!-- Review 2 -->
+                <div class="bg-az-light p-6 rounded-2xl border border-gray-100">
+                    <div class="flex text-az-gold mb-3 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic mb-4">"Buku digitalnya sangat membantu! Saat di tanah suci tidak perlu bawa buku tebal, cukup buka di HP. Fasilitas manasik juga sangat lengkap."</p>
+                    <div class="font-bold text-az-dark text-sm">- Hj. Siti Aisyah, Umrah 2025</div>
+                </div>
+                <!-- Review 3 -->
+                <div class="bg-az-light p-6 rounded-2xl border border-gray-100">
+                    <div class="flex text-az-gold mb-3 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic mb-4">"Pelayanan staf sangat responsif dari awal pendaftaran hingga kepulangan. Pengalaman 10 tahun KBIHU ini memang terbukti dari profesionalitasnya."</p>
+                    <div class="font-bold text-az-dark text-sm">- H. Narto, Haji 2023</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Survei Kepuasan Section -->
+    <section id="survei" class="py-24 bg-az-dark relative overflow-hidden">
+        <!-- Abstract geometric bg -->
+        <div class="absolute inset-0 opacity-10">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs><pattern id="hex" width="40" height="69.28" patternUnits="userSpaceOnUse" patternTransform="scale(2)"><path d="M40 17.32l-20 11.55L0 17.32V-5.77l20-11.55 20 11.55V17.32zM0 51.96l20 11.55 20-11.55V28.87L20 17.32 0 28.87v23.09z" fill="none" stroke="#d4a559" stroke-width="1"/></pattern></defs>
+                <rect width="100%" height="100%" fill="url(#hex)"/>
+            </svg>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12 bg-white/5 backdrop-blur-md border border-white/10 p-8 md:p-12 rounded-3xl" data-aos="zoom-in">
+                
+                <!-- Score Display -->
+                <div class="flex flex-col items-center">
+                    <h4 class="text-white text-sm uppercase tracking-widest font-semibold mb-2">Skor Kepuasan Jamaah</h4>
+                    <div class="text-7xl font-bold text-az-gold mb-2">4,9<span class="text-3xl text-gray-400 font-normal">/5</span></div>
+                    <div class="flex text-az-gold text-xl mb-2">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm">Berdasarkan 1.000+ Responden</p>
+                </div>
+
+                <!-- Divider -->
+                <div class="w-full md:w-px h-px md:h-32 bg-white/20"></div>
+
+                <!-- CTA & Info -->
+                <div class="text-center md:text-left max-w-md">
+                    <h3 class="font-serif text-2xl font-bold text-white mb-3">Suara Anda Sangat Berarti</h3>
+                    <p class="text-gray-300 text-sm mb-6 leading-relaxed">Seluruh masukan dari jamaah secara transparan kami gunakan untuk mengevaluasi dan terus meningkatkan kualitas pelayanan keberangkatan berikutnya.</p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <a href="https://forms.gle/cDgLNDBYbQBuRb3e8" target="_blank" class="bg-az-gold hover:bg-az-goldHover text-white px-6 py-3 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2 w-full sm:w-auto">
+                            <i class="fa-solid fa-clipboard-check"></i> Isi Survei Kepuasan
+                        </a>
+                        
+                        <!-- QR Code Placeholder -->
+                        <div class="bg-white p-2 rounded-lg flex items-center gap-3 w-full sm:w-auto mt-4 sm:mt-0 justify-center">
+                            <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center">
+                                <i class="fa-solid fa-qrcode text-gray-500"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-az-dark leading-tight pr-2">Scan QR<br>di sini</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#24193b] text-white pt-16 pb-8 border-t-4 border-az-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                
+                <!-- Brand -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center p-1">
+                            <img src="WhatsApp Image 2026-06-20 at 22.17.05.jpeg" alt="Logo" class="w-full h-full object-contain">
+                        </div>
+                        <h3 class="font-serif text-xl font-bold">AZ-ZAHRA</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">Jamaah Learning Center & Digital Manasik Platform. Mengantar Anda menjadi tamu Allah yang sesungguhnya.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-az-gold transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-az-gold transition-colors"><i class="fa-brands fa-youtube text-sm"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-az-gold transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-bold text-az-gold mb-4 uppercase tracking-wider text-sm">Layanan Utama</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#jadwal" class="hover:text-white transition-colors">Jadwal Manasik</a></li>
+                        <li><a href="#buku" class="hover:text-white transition-colors">Akses Buku Digital</a></li>
+                        <li><a href="#survei" class="hover:text-white transition-colors">Survei Kepuasan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 2 -->
+                <div>
+                    <h4 class="font-bold text-az-gold mb-4 uppercase tracking-wider text-sm">Informasi</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#profil" class="hover:text-white transition-colors">Profil Perusahaan</a></li>
+                        <li><a href="#organigram" class="hover:text-white transition-colors">Struktur Organigram</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Unduh Brosur</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Legalitas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-bold text-az-gold mb-4 uppercase tracking-wider text-sm">Hubungi Kami</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-az-gold mt-1"></i>
+                            <span>Kantor Pusat:<br>Jl. A.H. Nasution No. 21<br>Bandung, Jawa Barat</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-az-gold"></i>
+                            <a href="https://wa.me/628953886810013" class="hover:text-white">+62 895-3886-810013</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-az-gold"></i>
+                            <a href="mailto:kbihuazzahra@gmail.com" class="hover:text-white">kbihuazzahra@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-globe text-az-gold"></i>
+                            <a href="https://www.kbihuazzahra.co.id" class="hover:text-white">www.kbihuazzahra.co.id</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-youtube text-az-gold"></i>
+                            <span>Az-Zahra TV</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 KBIHU AZ-ZAHRA Digital Platform. Hak Cipta Dilindungi.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-gray-300">Syarat & Ketentuan</a>
+                    <a href="#" class="hover:text-gray-300">Kebijakan Privasi</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- E-Book Flipbook Modal -->
+    <div x-show="showFlipbook" @keydown.window="if(showFlipbook) { if($event.key === 'ArrowRight') turnPage('next'); if($event.key === 'ArrowLeft') turnPage('prev'); if($event.key === 'Escape') showFlipbook = false; }" class="fixed inset-0 z-[100] flex flex-col items-center justify-center p-2 md:p-6 bg-[#fcfaff] bg-opacity-95 backdrop-blur-md" x-transition.opacity x-cloak>
+        <!-- Decorative Background inside Modal -->
+        <div class="absolute inset-0 pointer-events-none opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'40\' height=\'40\' viewBox=\'0 0 40 40\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20.5h-2zM40 20.5V18H20v-2h20v-2H20v-2h20v-2H20V8h20V6H20V4h20V2H20V0h22v20.5h-22z\' fill=\'%23d8b4fe\' fill-opacity=\'1\' fill-rule=\'evenodd\'/%3E%3C/svg%3E');"></div>
+        
+        <!-- Close Button -->
+        <button @click="showFlipbook = false" class="absolute top-4 right-4 md:top-6 md:right-8 z-[110] w-12 h-12 bg-white rounded-full flex items-center justify-center text-az-dark shadow-lg hover:bg-az-gold hover:text-white transition-colors text-xl border-2 border-purple-100">
+            <i class="fa-solid fa-times"></i>
+        </button>
+
+        <!-- Header App -->
+        <div class="w-full max-w-3xl flex justify-between items-center mb-4 px-2 relative z-[105]">
+            <h1 class="text-xl md:text-2xl font-bold text-purple-900"><i class="fas fa-book-open mr-2 accent-gold"></i> E-Book Manasik</h1>
+            <div class="text-sm font-medium text-purple-800 bg-purple-100 px-3 py-1 rounded-full shadow-sm border border-purple-200" x-text="`Hal ${bookPage + 1} / ${totalPages}`"></div>
+        </div>
+
+        <!-- Book Container -->
+        <div class="book-container relative w-full max-w-3xl h-[75vh] min-h-[600px] rounded-r-2xl shadow-2xl bg-white z-[105]">
+            
+            <!-- PAGE 1: COVER -->
+            <div class="page cover-page rounded-r-2xl" id="page-0" :class="{'active': bookPage === 0, 'flipped-left': bookPage > 0, 'flipped-right': bookPage < 0}">
+                <div class="h-12 w-full islamic-pattern bg-purple-900"></div>
+                <div class="p-8 md:p-12 flex flex-col items-center justify-center h-[calc(100%-3rem)] text-center relative">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+                    <div class="w-36 h-36 bg-white rounded-full flex items-center justify-center mb-6 shadow-lg border-4 border-purple-100 relative z-10">
+                        <i class="fas fa-kaaba text-7xl accent-gold"></i>
+                    </div>
+                    <h3 class="accent-gold font-bold tracking-widest uppercase text-sm mb-2 relative z-10">Panduan Lengkap & Praktis</h3>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 leading-tight mb-4 relative z-10">Buku Pintar<br><span class="text-purple-800">Manasik Haji</span></h1>
+                    <p class="text-gray-500 max-w-md mx-auto mb-8 font-medium relative z-10">Melangkah bersama menuju Baitullah. Dilengkapi urutan tata cara dan kumpulan do'a mabrur.</p>
+                    <div class="arabic-text text-3xl text-purple-900 border-b-2 border-yellow-500 pb-4 inline-block px-4 relative z-10" style="border-color: #d4a559;">
+                        بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 2: PERSIAPAN & SAFAR -->
+            <div class="page rounded-r-2xl" id="page-1" :class="{'active': bookPage === 1, 'flipped-left': bookPage > 1, 'flipped-right': bookPage < 1}">
+                <div class="p-6 md:p-10">
+                    <h2 class="text-2xl font-bold text-purple-900 border-b-2 pb-2 mb-6" style="border-color: #d4a559;">Bab 1: Persiapan & Safar</h2>
+                    <p class="text-gray-700 mb-6 text-sm md:text-base">Perjalanan haji dimulai dari niat suci di dalam rumah. Bersihkan hati, minta maaf kepada sanak keluarga, dan serahkan perlindungan sepenuhnya kepada Allah ﷻ.</p>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-door-open mr-2 accent-gold"></i> Doa Keluar Rumah</div>
+                        <div class="doa-body">
+                            <div class="arabic-text">بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</div>
+                            <div class="doa-latin">"Bismillahi tawakkaltu 'alallah, laa hawla wa laa quwwata illaa billaah."</div>
+                            <div class="doa-arti">"Dengan nama Allah, aku bertawakkal kepada Allah. Tiada daya dan kekuatan kecuali dengan (pertolongan) Allah."</div>
+                        </div>
+                    </div>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-plane mr-2 accent-gold"></i> Doa Naik Kendaraan</div>
+                        <div class="doa-body">
+                            <div class="arabic-text">سُبْحَانَ الَّذِىْ سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِيْنَ. وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُوْنَ</div>
+                            <div class="doa-latin">"Subhaanal-ladzii sakhkhara lanaa haadzaa wa maa kunnaa lahuu muqriniin. Wa innaa ilaa rabbinaa lamun-qalibuun."</div>
+                            <div class="doa-arti">"Maha Suci Tuhan yang telah menundukkan semua ini bagi kami, padahal kami sebelumnya tidak mampu menguasainya. Dan sesungguhnya kami akan kembali kepada Tuhan kami."</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 3: MIQAT & IHRAM -->
+            <div class="page rounded-r-2xl" id="page-2" :class="{'active': bookPage === 2, 'flipped-left': bookPage > 2, 'flipped-right': bookPage < 2}">
+                <div class="p-6 md:p-10">
+                    <h2 class="text-2xl font-bold text-purple-900 border-b-2 pb-2 mb-6" style="border-color: #d4a559;">Bab 2: Miqat & Ihram</h2>
+                    <p class="text-gray-700 mb-4 text-sm">Sesampainya di Miqat (batas tempat dan waktu), jamaah diwajibkan mandi sunnah, memakai pakaian ihram (putih tak berjahit bagi pria), dan melafalkan niat.</p>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-hand-holding-heart mr-2 accent-gold"></i> Niat Umrah (Bagi Haji Tamattu')</div>
+                        <div class="doa-body">
+                            <div class="arabic-text">لَبَّيْكَ اللَّهُمَّ عُمْرَةً</div>
+                            <div class="doa-latin">"Labbaikallahumma 'umratan."</div>
+                            <div class="doa-arti">"Aku penuhi panggilan-Mu ya Allah untuk melaksanakan Umrah."</div>
+                        </div>
+                    </div>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-kaaba mr-2 accent-gold"></i> Niat Haji</div>
+                        <div class="doa-body">
+                            <div class="arabic-text">لَبَّيْكَ اللَّهُمَّ حَجًّا</div>
+                            <div class="doa-latin">"Labbaikallahumma hajjan."</div>
+                            <div class="doa-arti">"Aku penuhi panggilan-Mu ya Allah untuk melaksanakan Haji."</div>
+                        </div>
+                    </div>
+                    <div class="doa-card" style="border-top-color: #7e22ce;">
+                        <div class="doa-header bg-purple-900 text-white border-b-0"><i class="fas fa-microphone mr-2 text-yellow-400"></i> Bacaan Talbiyah (Diperbanyak)</div>
+                        <div class="doa-body bg-purple-50">
+                            <div class="arabic-text text-purple-900">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيْكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ لاَ شَرِيْكَ لَكَ</div>
+                            <div class="doa-latin font-bold text-purple-700">"Labbaikallahumma labbaik, labbaika laa syariika laka labbaik. Innal hamda wan ni'mata laka wal mulk, laa syariika lak."</div>
+                            <div class="doa-arti border-l-purple-500">"Aku penuhi panggilan-Mu Ya Allah, aku penuhi panggilan-Mu. Aku penuhi panggilan-Mu, tiada sekutu bagi-Mu, aku penuhi panggilan-Mu. Sesungguhnya segala puji, nikmat, dan kerajaan adalah milik-Mu, tiada sekutu bagi-Mu."</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 4: MASUK MASJIDIL HARAM -->
+            <div class="page rounded-r-2xl" id="page-3" :class="{'active': bookPage === 3, 'flipped-left': bookPage > 3, 'flipped-right': bookPage < 3}">
+                <div class="p-6 md:p-10">
+                    <h2 class="text-2xl font-bold text-purple-900 border-b-2 pb-2 mb-6" style="border-color: #d4a559;">Bab 3: Memasuki Tanah Suci</h2>
+                    <p class="text-gray-700 mb-6 text-sm">Masuklah ke Masjidil Haram dengan mendahulukan kaki kanan. Jaga pandangan dan bersiaplah melihat keagungan Ka'bah.</p>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-mosque mr-2 accent-gold"></i> Doa Masuk Masjidil Haram</div>
+                        <div class="doa-body">
+                            <div class="arabic-text">اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ</div>
+                            <div class="doa-latin">"Allahummaftah lii abwaaba rahmatik."</div>
+                            <div class="doa-arti">"Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu." (Masuk dengan kaki kanan).</div>
+                        </div>
+                    </div>
+                    <div class="doa-card">
+                        <div class="doa-header bg-purple-50"><i class="fas fa-eye mr-2 accent-gold"></i> Doa Saat Pertama Melihat Ka'bah</div>
+                        <div class="doa-body">
+                            <div class="arabic-text text-2xl">اللَّهُمَّ زِدْ هَذَا الْبَيْتَ تَشْرِيفًا وَتَعْظِيمًا وَتَكْرِيمًا وَمَهَابَةً، وَزِدْ مَنْ شَرَّفَهُ وَعَظَّمَهُ مِمَّنْ حَجَّهُ أَوِ اعْتَمَرَهُ تَشْرِيفًا وَتَكْرِيمًا وَتَعْظِيمًا وَبِرًّا</div>
+                            <div class="doa-latin">"Allahumma zid haadzal baita tasyriifan wa ta'zhiiman wa takriiman wa mahaabatan, wa zid man syarrafahu wa 'azh-zhamahu mimman hajjahu awi'tamarahu tasyriifan wa takriiman wa ta'zhiiman wa birran."</div>
+                            <div class="doa-arti">"Ya Allah, tambahkanlah kemuliaan, keagungan, kehormatan, dan wibawa pada Baitullah ini. Dan tambahkanlah pula kemuliaan, kehormatan, keagungan, dan kebaikan bagi orang-orang yang berhaji atau berumrah yang memuliakan dan mengagungkannya."</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 5: THAWAF -->
+            <div class="page rounded-r-2xl" id="page-4" :class="{'active': bookPage === 4, 'flipped-left': bookPage > 4, 'flipped-right': bookPage < 4}">
+                <div class="p-6 md:p-10">
+                    <h2 class="text-2xl font-bold text-purple-900 border-b-2 pb-2 mb-4" style="border-color: #d4a559;">Bab 4: Thawaf (Mengelilingi Ka'bah)</h2>
+                    <ul class="list-disc list-inside text-sm text-gray-700 mb-6 space-y-1">
+                        <li>Dimulai sejajar Hajar Aswad (Lampu Hijau).</li>
+                        <li>Mengelilingi Ka'bah 7 putaran melawan arah jarum jam.</li>
+                        <li>Harus dalam keadaan suci (wudhu).</li>
+                    </ul>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-hand-sparkles mr-2 accent-gold"></i> Niat Memulai Putaran</div>
+                        <div class="doa-body">
+                            <div class="flex items-center justify-end gap-2 mb-2">
+                                <span class="text-sm text-gray-500">(Melambaikan tangan/mengecup)</span>
+                                <div class="arabic-text">بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ</div>
+                            </div>
+                            <div class="doa-latin">"Bismillahi wallahu Akbar."</div>
+                            <div class="doa-arti">"Dengan nama Allah, dan Allah Maha Besar."</div>
+                        </div>
+                    </div>
+                    <div class="doa-card" style="border-top-color: #6b21a8;">
+                        <div class="doa-header"><i class="fas fa-pray mr-2 text-purple-600"></i> Doa Antara Rukun Yamani & Hajar Aswad</div>
+                        <div class="doa-body">
+                            <div class="arabic-text">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+                            <div class="doa-latin font-bold">"Rabbanaa aatinaa fid-dunyaa hasanah wa fil aakhirati hasanah, wa qinaa 'adzaaban-naar."</div>
+                            <div class="doa-arti" style="border-left-color: #6b21a8;">"Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami dari siksa api neraka." (Dibaca berulang-ulang).</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 6: MAQAM IBRAHIM & ZAMZAM -->
+            <div class="page rounded-r-2xl" id="page-5" :class="{'active': bookPage === 5, 'flipped-left': bookPage > 5, 'flipped-right': bookPage < 5}">
+                <div class="p-6 md:p-10">
+                    <h2 class="text-2xl font-bold text-purple-900 border-b-2 pb-2 mb-6" style="border-color: #d4a559;">Bab 5: Setelah Thawaf</h2>
+                    <p class="text-gray-700 mb-4 text-sm">Setelah 7 putaran Thawaf selesai, disunnahkan shalat dua rakaat di belakang Maqam Ibrahim, lalu meminum air Zamzam.</p>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-shoe-prints mr-2 accent-gold"></i> Membaca Saat Menuju Maqam Ibrahim</div>
+                        <div class="doa-body">
+                            <div class="arabic-text">وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى</div>
+                            <div class="doa-latin">"Wattakhidzuu min maqaami ibraahiima mushallaa."</div>
+                            <div class="doa-arti">"Dan jadikanlah sebagian maqam (tempat berdiri) Ibrahim sebagai tempat shalat." (Lalu shalat sunnah 2 rakaat).</div>
+                        </div>
+                    </div>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-tint mr-2 accent-gold"></i> Doa Minum Air Zamzam</div>
+                        <div class="doa-body">
+                            <div class="text-center mb-4 text-gray-500 text-sm"><i class="fas fa-info-circle text-purple-400"></i> Menghadap kiblat, baca Bismillah, bernafas 3 kali di luar gelas.</div>
+                            <div class="arabic-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ</div>
+                            <div class="doa-latin">"Allahumma innii as'aluka 'ilman naafi'an, wa rizqan waasi'an, wa syifaa'an min kulli daa-in."</div>
+                            <div class="doa-arti">"Ya Allah, sesungguhnya aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang luas, dan kesembuhan dari segala penyakit."</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 7: SA'I -->
+            <div class="page rounded-r-2xl" id="page-6" :class="{'active': bookPage === 6, 'flipped-left': bookPage > 6, 'flipped-right': bookPage < 6}">
+                <div class="p-6 md:p-10">
+                    <h2 class="text-2xl font-bold text-purple-900 border-b-2 pb-2 mb-6" style="border-color: #d4a559;">Bab 6: Sa'i (Shafa & Marwah)</h2>
+                    <p class="text-gray-700 mb-4 text-sm">Berjalan dari bukit Shafa ke Marwah (7 kali perjalanan). Shafa ke Marwah dihitung 1 kali.</p>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-mountain mr-2 accent-gold"></i> Saat Naik Bukit Shafa / Marwah</div>
+                        <div class="doa-body">
+                            <div class="arabic-text">إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ</div>
+                            <div class="doa-latin">"Innas-shafaa wal-marwata min sya'aa-irillaah."</div>
+                            <div class="doa-arti border-b border-gray-100 pb-2 mb-2">"Sesungguhnya Shafa dan Marwah adalah sebagian dari syiar-syiar (agama) Allah."</div>
+                            <p class="text-sm font-semibold text-purple-700 mt-2">Lalu menghadap Kiblat, bertakbir (Allahu Akbar 3x) dan berdoa apa saja sesuai hajat.</p>
+                        </div>
+                    </div>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-running mr-2 accent-gold"></i> Doa Saat Lari-Lari Kecil (Lampu Hijau)</div>
+                        <div class="doa-body">
+                            <p class="text-xs text-purple-500 font-semibold mb-2">*Hanya disunnahkan bagi laki-laki.</p>
+                            <div class="arabic-text">رَبِّ اغْفِرْ وَارْحَمْ وَاعْفُ وَتَكَرَّمْ وَتَجَاوَزْ عَمَّا تَعْلَمْ، إِنَّكَ تَعْلَمُ مَا لَا نَعْلَمُ، إِنَّكَ أَنْتَ اللَّهُ الْأَعَزُّ الْأَكْرَمُ</div>
+                            <div class="doa-latin">"Rabbighfir warham wa'fu watakarram watajaawaz 'amma ta'lam, innaka ta'lamu maa laa na'lam, innaka antallaahul a'azzul akram."</div>
+                            <div class="doa-arti">"Ya Tuhanku, ampunilah, sayangilah, maafkanlah, bermurah hatilah dan hapuskanlah apa-apa yang Engkau ketahui. Sesungguhnya Engkau mengetahui apa yang kami tidak ketahui. Sesungguhnya Engkau Ya Allah Maha Tinggi dan Maha Mulia."</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 8: ARMUZNA -->
+            <div class="page rounded-r-2xl" id="page-7" :class="{'active': bookPage === 7, 'flipped-left': bookPage > 7, 'flipped-right': bookPage < 7}">
+                <div class="p-6 md:p-10">
+                    <h2 class="text-2xl font-bold text-purple-900 border-b-2 pb-2 mb-6" style="border-color: #d4a559;">Bab 7: Puncak Haji (Armuzna)</h2>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-sun mr-2 accent-gold"></i> Dzikir Utama Wukuf di Arafah (9 Dzulhijjah)</div>
+                        <div class="doa-body">
+                            <p class="text-sm text-gray-600 mb-2">Saat wukuf perbanyak membaca doa ini:</p>
+                            <div class="arabic-text">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+                            <div class="doa-latin">"Laa ilaaha illallahu wahdahu laa syariika lahu, lahul mulku walahul hamdu, wa huwa 'alaa kulli syai-in qadiir."</div>
+                            <div class="doa-arti">"Tidak ada Tuhan selain Allah semata, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan milik-Nya segala puji, dan Dia Maha Kuasa atas segala sesuatu."</div>
+                        </div>
+                    </div>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-bullseye mr-2 accent-gold"></i> Doa Saat Melempar Jumrah (Mina)</div>
+                        <div class="doa-body">
+                            <p class="text-sm text-gray-600 mb-2">Diucapkan setiap melempar 1 buah batu kerikil:</p>
+                            <div class="arabic-text">بِسْمِ اللَّهِ اللَّهُ أَكْبَرُ رَغْمًا لِلشَّيْطَانِ وَرِضًا لِلرَّحْمَنِ</div>
+                            <div class="doa-latin">"Bismillahi Allahu Akbar, raghman lisy-syaithaani wa ridhan lir-rahmaan."</div>
+                            <div class="doa-arti">"Dengan menyebut nama Allah, Allah Maha Besar. (Aku melempar ini) sebagai perlawanan terhadap setan dan untuk mencari keridhaan Allah Yang Maha Pengasih."</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 9: TAHALLUL & WADA -->
+            <div class="page rounded-r-2xl" id="page-8" :class="{'active': bookPage === 8, 'flipped-left': bookPage > 8, 'flipped-right': bookPage < 8}">
+                <div class="p-6 md:p-10">
+                    <h2 class="text-2xl font-bold text-purple-900 border-b-2 pb-2 mb-6" style="border-color: #d4a559;">Bab 8: Tahallul & Penutup</h2>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-cut mr-2 accent-gold"></i> Doa Tahallul (Potong Rambut)</div>
+                        <div class="doa-body">
+                            <div class="arabic-text text-2xl">اللَّهُمَّ اغْفِرْ لِلْمُحَلِّقِينَ... اللَّهُمَّ اغْفِرْ لِلْمُقَصِّرِينَ</div>
+                            <div class="doa-latin">"Allahummaghfir lil muhalliqiin... Allahummaghfir lil muqashshiriin."</div>
+                            <div class="doa-arti">"Ya Allah, ampunilah mereka yang mencukur habis rambutnya... Ya Allah, ampunilah mereka yang memendekkan rambutnya."</div>
+                        </div>
+                    </div>
+                    <div class="doa-card">
+                        <div class="doa-header"><i class="fas fa-walking mr-2 accent-gold"></i> Doa Thawaf Wada' (Perpisahan)</div>
+                        <div class="doa-body">
+                            <p class="text-sm text-gray-600 mb-2">Dibaca setelah selesai Thawaf Wada' dan sebelum meninggalkan Makkah:</p>
+                            <div class="arabic-text text-purple-900 text-2xl">اللَّهُمَّ لَا تَجْعَلْهُ آخِرَ الْعَهْدِ بِبَيْتِكَ الْحَرَامِ، وَإِنْ جَعَلْتَهُ آخِرَ الْعَهْدِ فَعَوِّضْنِي عَنْهُ الْجَنَّةَ</div>
+                            <div class="doa-latin">"Allahumma laa taj'alhu aakharal 'ahdi bi baitikal haraam, wa in ja'altahu aakharal 'ahdi fa'awwidh-nii 'anhul jannah."</div>
+                            <div class="doa-arti">"Ya Allah, janganlah Engkau jadikan waktu ini sebagai pertemuan terakhirku dengan rumah-Mu yang mulia. Dan jika Engkau menjadikannya sebagai yang terakhir, maka gantilah untukku dengan surga."</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: DO'A HAJI MABRUR -->
+            <div class="page rounded-r-2xl" id="page-9" :class="{'active': bookPage === 9, 'flipped-left': bookPage > 9, 'flipped-right': bookPage < 9}">
+                <div class="h-full flex flex-col items-center justify-center p-8 text-center relative overflow-hidden bg-white">
+                    <div class="absolute inset-0 islamic-pattern opacity-20"></div>
+                    <div class="relative z-10 w-full">
+                        <i class="fas fa-check-circle text-6xl text-purple-500 mb-4"></i>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Alhamdulillah</h2>
+                        <p class="text-gray-600 mb-8 max-w-md mx-auto">Telah selesai seluruh rangkaian panduan manasik dan kumpulan do'a haji. Teruslah istiqomah dalam ibadah.</p>
+                        <div class="border-none shadow-xl bg-gradient-to-br from-purple-800 to-purple-900 text-white p-6 rounded-xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-accent-gold rotate-45 transform translate-x-8 -translate-y-8"></div>
+                            <div class="absolute bottom-0 left-0 w-16 h-16 bg-accent-gold rotate-45 transform -translate-x-8 translate-y-8"></div>
+                            <div class="text-center relative z-10">
+                                <h3 class="accent-gold font-bold mb-4 tracking-wide text-lg border-b border-purple-700 pb-2 inline-block">DO'A MENJADI HAJI MABRUR</h3>
+                                <div class="arabic-text text-white text-3xl mb-4 text-center leading-relaxed">اللَّهُمَّ اجْعَلْ حَجًّا مَبْرُوْرًا وَ سَعْيًا مَشْكُوْرًا وَ ذَنْبًا مَغْفُوْرًا</div>
+                                <div class="text-purple-200 font-medium italic mb-2 text-sm md:text-base">"Allahummaj'al hajjan mabruuran, wa sa'yan masynkuuran, wa dzanban maghfuuran."</div>
+                                <div class="text-white text-sm md:text-base border-t border-purple-700 pt-4 mt-2 font-light">"Ya Allah, jadikanlah haji kami haji yang mabrur, sa'i yang disyukuri (diterima), dan dosa yang diampuni."</div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-8 font-medium">Semoga Allah mempermudah perjalanan ibadah Anda.<br>Aamiin Ya Rabbal 'Alamin.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="w-full max-w-3xl flex justify-between mt-6 px-2 relative z-[105]">
+            <button @click="turnPage('prev')" :disabled="bookPage === 0" class="flex items-center justify-center gap-2 px-6 py-3 bg-white text-purple-700 font-semibold rounded-xl shadow border border-purple-200 hover:bg-purple-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none">
+                <i class="fas fa-arrow-left"></i> Sebelumnya
+            </button>
+            <button @click="turnPage('next')" :disabled="bookPage === totalPages - 1" class="flex items-center justify-center gap-2 px-6 py-3 font-semibold rounded-xl shadow transition-colors disabled:opacity-50 disabled:cursor-not-allowed border border-transparent focus:outline-none" :class="bookPage === totalPages - 1 ? 'bg-gray-400 text-white' : 'bg-purple-700 text-white hover:bg-purple-800'">
+                <span x-text="bookPage === totalPages - 1 ? 'Selesai' : 'Berikutnya'"></span>
+                <i class="fas" :class="bookPage === totalPages - 1 ? 'fa-check accent-gold ml-2' : 'fa-arrow-right accent-gold ml-2'"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50,
+            });
+        });
+    </script>
+</body>
+</html>
